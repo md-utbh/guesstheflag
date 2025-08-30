@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <title>Tebak Bendera Negara</title>
+    <link
+      rel="stylesheet"
+      href="style.css" />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Layar untuk memasukkan username -->
+    <div
+      id="username-screen"
+      class="screen active">
+      <div class="card">
+        <h1>Selamat Datang!</h1>
+        <p>Masukkan nama pengguna Anda untuk papan skor.</p>
+        <form id="username-form">
+          <input
+            type="text"
+            id="username-input"
+            placeholder="Ketik nama pengguna Anda..."
+            required
+            maxlength="15" />
+          <button type="submit">Simpan & Lanjutkan</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Layar Beranda/Menu Utama -->
+    <div
+      id="main-menu-screen"
+      class="screen">
+      <header>
+        <button
+          id="change-username-btn"
+          class="btn-secondary">
+          Ganti Nama
+        </button>
+        <div class="header-right">
+          <span id="welcome-message"></span>
+          <div class="theme-switcher">
+            <input
+              type="checkbox"
+              id="theme-toggle" />
+            <label
+              for="theme-toggle"
+              class="slider"></label>
+          </div>
+        </div>
+      </header>
+      <main class="menu-container">
+        <span id="welcome-message-mobile"></span>
+        <h1>Tebak Benderanya!</h1>
+        <button
+          id="start-game-btn"
+          class="btn-main">
+          Mulai Permainan
+        </button>
+        <button
+          id="scoreboard-btn"
+          class="btn-main">
+          Papan Skor
+        </button>
+        <button
+          id="country-list-btn"
+          class="btn-main">
+          Daftar Negara
+        </button>
+        <button
+          id="settings-btn"
+          class="btn-main">
+          Pengaturan
+        </button>
+        <footer>property of <a href="https://www.instagram.com/md.utbh?igsh=MWpxcTVseGd4bXE5cQ==">@md.utbh</a></footer>
+      </main>
+    </div>
+
+    <!-- Layar Permainan -->
+    <div
+      id="game-screen"
+      class="screen">
+      <div class="game-header">
+        <div id="timer">Waktu: 00:00</div>
+        <div id="score">Skor: 0</div>
+        <div id="lives">
+          <!-- Hati akan ditambahkan oleh JS -->
+        </div>
+      </div>
+      <div class="game-area">
+        <img
+          id="flag-image"
+          src=""
+          alt="Bendera Negara" />
+        <form id="guess-form">
+          <input
+            type="text"
+            id="guess-input"
+            placeholder="Ketik nama negara..."
+            autocomplete="off" />
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal untuk Pilihan Mode Waktu -->
+    <div
+      id="mode-selection-modal"
+      class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>Pilih Mode Permainan</h2>
+        <div class="mode-buttons">
+          <button
+            class="mode-btn"
+            data-time="1">
+            1 Menit (Kilat)
+          </button>
+          <button
+            class="mode-btn"
+            data-time="3">
+            3 Menit (Cepat)
+          </button>
+          <button
+            class="mode-btn"
+            data-time="5">
+            5 Menit (Casual)
+          </button>
+          <button
+            class="mode-btn"
+            data-time="10">
+            10 Menit (Pemula)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal untuk Papan Skor -->
+    <div
+      id="scoreboard-modal"
+      class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>Papan Skor</h2>
+        <div class="tabs">
+          <button
+            class="tab-link active"
+            data-mode="1">
+            Mode Kilat
+          </button>
+          <button
+            class="tab-link"
+            data-mode="3">
+            Mode Cepat
+          </button>
+          <button
+            class="tab-link"
+            data-mode="5">
+            Mode Casual
+          </button>
+          <button
+            class="tab-link"
+            data-mode="10">
+            Mode Pemula
+          </button>
+        </div>
+        <div id="scoreboard-content">
+          <!-- Konten papan skor akan diisi oleh JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal untuk Daftar Negara -->
+    <div
+      id="country-list-modal"
+      class="modal">
+      <div class="modal-content wide">
+        <span class="close-btn">&times;</span>
+        <h2>Daftar Negara</h2>
+        <div
+          id="country-list-content"
+          class="country-grid">
+          <!-- Daftar negara akan diisi oleh JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal untuk Pengaturan -->
+    <div
+      id="settings-modal"
+      class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>Pengaturan Suara</h2>
+        <div class="settings-option">
+          <label for="bgm-toggle">Musik Latar (BGM)</label>
+          <input
+            type="checkbox"
+            id="bgm-toggle"
+            checked />
+        </div>
+        <div class="settings-option">
+          <label for="sfx-toggle">Efek Suara (SFX)</label>
+          <input
+            type="checkbox"
+            id="sfx-toggle"
+            checked />
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlay Hitung Mundur -->
+    <div
+      id="countdown-overlay"
+      class="overlay">
+      <div id="countdown-text">3</div>
+    </div>
+
+    <!-- Modal Game Over -->
+    <div
+      id="game-over-modal"
+      class="modal">
+      <div class="modal-content">
+        <h2 id="game-over-title">Permainan Selesai!</h2>
+        <p id="game-over-message"></p>
+        <h3>Skor Akhir Anda: <span id="final-score"></span></h3>
+        <div class="game-over-buttons">
+          <button id="play-again-btn">Main Lagi</button>
+          <button id="back-to-menu-btn">Kembali ke Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Elemen Audio -->
+    <audio
+      id="start-countdown"
+      src="audio/start.mp3"></audio>
+    <audio
+      id="bgm"
+      src="audio/bgm.mp3"
+      loop></audio>
+    <audio
+      id="sfx-tick"
+      src="audio/tick.mp3"></audio>
+    <audio
+      id="sfx-tense"
+      src="audio/tense.mp3"
+      loop></audio>
+    <audio
+      id="sfx-correct"
+      src="audio/correct.mp3"></audio>
+    <audio
+      id="sfx-wrong"
+      src="audio/wrong.mp3"></audio>
+    <audio
+      id="sfx-alarm"
+      src="audio/alarm.mp3"></audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
